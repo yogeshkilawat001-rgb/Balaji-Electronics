@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FF6B00">
+<title>गाँव डिलीवरी - Gaon Delivery</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --saffron-light: #FF8C38;
+    --saffron-pale: #FFF3E8;
+    --green: #2D7A3A;
+    --green-light: #4CAF60;
+    --earth: #8B5E3C;
+    --cream: #FFFDF5;
+    --dark: #1A1208;
+    --gray: #6B6B6B;
+    --light-gray: #F5F3EE;
+    --white: #FFFFFF;
+    --shadow: 0 4px 20px rgba(255,107,0,0.15);
+    --shadow-card: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans Devanagari', 'Baloo 2', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ===== SPLASH ===== */
+  #splash {
+    background: linear-gradient(135deg, var(--saffron) 0%, #E05000 50%, var(--green) 100%);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  #splash::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    top: -100px; right: -100px;
+  }
+  #splash::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    bottom: -80px; left: -80px;
+  }
+  .splash-logo {
+    font-size: 80px;
+    animation: bounce 1s ease infinite alternate;
+  }
+  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-15px); } }
+  .splash-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: white;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  .splash-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.85);
+    text-align: center;
+  }
+  .splash-btn {
+    margin-top: 20px;
+    background: white;
+    color: var(--saffron);
+    border: none;
+    padding: 16px 48px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'Baloo 2', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 1;
+  }
+  .splash-btn:hover { transform: scale(1.05); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+
+  /* ===== LOGIN ===== */
+  #login {
+    background: var(--cream);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .login-box {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 32px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 40px rgba(255,107,0,0.15);
+  }
+  .login-top {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .login-top .icon { font-size: 60px; }
+  .login-top h2 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--saffron);
+    margin-top: 8px;
+  }
+  .login-top p { color: var(--gray); font-size: 14px; margin-top: 4px; }
+
+  .tab-row {
+    display: flex;
+    background: var(--light-gray);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 24px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+  }
+  .tab-btn.active {
+    background: var(--saffron);
+    color: white;
+    box-shadow: 0 2px 8px rgba(255,107,0,0.3);
+  }
+
+  .input-group { margin-bottom: 16px; }
+  .input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray);
+    margin-bottom: 6px;
+  }
+  .input-group input, .input-group select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #E8E4DC;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+    background: var(--cream);
+  }
+  .input-group input:focus, .input-group select:focus {
+    border-color: var(--saffron);
+    background: white;
+  }
+
+  .login-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--saffron), #E05000);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    font-family: 'Baloo 2', sans-serif;
+    box-shadow: 0 4px 20px rgba(255,107,0,0.4);
+    transition: transform 0.2s;
+  }
+  .login-btn:hover { transform: translateY(-2px); }
+
+  /* ===== MAIN APP ===== */
+  #main { background: var(--cream); }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--saffron), #E05000);
+    padding: 16px 20px 20px;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(255,107,0,0.3);
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .header-logo {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .header-icons { display: flex; gap: 12px; }
+  .header-icon-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .badge {
+    position: absolute;
+    top: -4px; right: -4px;
+    background: var(--green-light);
+    color: white;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 12px;
+    padding: 10px 16px;
+    gap: 10px;
+  }
+  .search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    background: transparent;
+    color: var(--dark);
+  }
+  .search-bar span { color: var(--gray); font-size: 18px; }
+
+  /* Content area */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 80px;
+  }
+
+  /* Banner */
+  .banner {
+    margin: 16px;
+    background: linear-gradient(135deg, var(--green), #1A5226);
+    border-radius: 20px;
+    padding: 20px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(45,122,58,0.3);
+  }
+  .banner-text h3 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .banner-text p { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+  .banner-emoji { font-size: 50px; }
+
+  /* Section */
+  .section-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+    padding: 16px 16px 8px;
+  }
+
+  /* Categories */
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 0 16px;
+  }
+  .cat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 14px 8px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid transparent;
+  }
+  .cat-card:hover, .cat-card.active {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(255,107,0,0.2);
+    border-color: var(--saffron);
+  }
+  .cat-icon { font-size: 28px; display: block; margin-bottom: 6px; }
+  .cat-name { font-size: 11px; font-weight: 600; color: var(--gray); }
+
+  /* Products */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 0 16px;
+  }
+  .product-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .product-card:hover { transform: translateY(-4px); }
+  .product-img {
+    width: 100%;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    background: var(--saffron-pale);
+  }
+  .product-info { padding: 12px; }
+  .product-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .product-unit { font-size: 11px; color: var(--gray); margin-bottom: 8px; }
+  .product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .product-price {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--saffron);
+  }
+  .add-btn {
+    background: var(--saffron);
+    color: white;
+    border: none;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  .add-btn:hover { transform: scale(1.2); }
+  .qty-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .qty-btn {
+    background: var(--light-gray);
+    border: none;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .qty-num { font-size: 14px; font-weight: 700; min-width: 20px; text-align: center; }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: white;
+    display: flex;
+    border-top: 1px solid #E8E4DC;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+    z-index: 100;
+  }
+  .nav-item {
+    flex: 1;
+    padding: 12px 4px;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    transition: color 0.2s;
+  }
+  .nav-icon { font-size: 22px; display: block; }
+  .nav-label { font-size: 10px; font-weight: 600; color: var(--gray); display: block; margin-top: 2px; }
+  .nav-item.active .nav-icon { filter: none; }
+  .nav-item.active .nav-label { color: var(--saffron); }
+
+  /* ===== CART SCREEN ===== */
+  #cart-screen { background: var(--cream); }
+  .page-header {
+    background: white;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .back-btn {
+    background: var(--light-gray);
+    border: none;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .page-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .cart-item {
+    background: white;
+    margin: 12px 16px;
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-card);
+  }
+  .cart-item-icon { font-size: 36px; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 700; font-size: 15px; }
+  .cart-item-price { color: var(--saffron); font-weight: 600; font-size: 13px; margin-top: 2px; }
+  .remove-btn {
+    background: #FFE8E8;
+    color: #E00;
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .order-summary {
+    margin: 16px;
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+  }
+  .order-summary h3 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    border-bottom: 2px dashed #E8E4DC;
+    padding-bottom: 10px;
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .summary-row.total {
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--saffron);
+    border-top: 2px dashed #E8E4DC;
+    padding-top: 10px;
+    margin-top: 8px;
+  }
+
+  .address-box {
+    margin: 0 16px 16px;
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+  }
+  .address-box h3 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .address-box textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #E8E4DC;
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    resize: none;
+    outline: none;
+    height: 80px;
+  }
+  .address-box textarea:focus { border-color: var(--saffron); }
+
+  .order-btn {
+    display: block;
+    margin: 0 16px 20px;
+    width: calc(100% - 32px);
+    padding: 18px;
+    background: linear-gradient(135deg, var(--green), #1A5226);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: 'Baloo 2', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(45,122,58,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .whatsapp-btn {
+    display: flex;
+    margin: 0 16px 30px;
+    width: calc(100% - 32px);
+    padding: 16px;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Baloo 2', sans-serif;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  /* ===== TRACKING SCREEN ===== */
+  #tracking-screen { background: var(--cream); }
+  .tracking-map {
+    margin: 16px;
+    background: white;
+    border-radius: 20px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #E8F5E9, #F1F8E9);
+    border: 2px solid #C8E6C9;
+  }
+  .map-placeholder { text-align: center; }
+  .delivery-dot {
+    font-size: 40px;
+    animation: move 3s ease-in-out infinite alternate;
+  }
+  @keyframes move {
+    from { transform: translateX(-40px); }
+    to { transform: translateX(40px); }
+  }
+
+  .tracking-steps {
+    margin: 0 16px;
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 40px;
+    width: 2px;
+    height: calc(100% - 10px);
+    background: #E8E4DC;
+  }
+  .step.done::after { background: var(--green); }
+  .step-icon {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: #E8E4DC;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .step.done .step-icon { background: var(--green); }
+  .step.active-step .step-icon {
+    background: var(--saffron);
+    animation: pulse 1.5s ease infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(255,107,0,0.4); }
+    50% { box-shadow: 0 0 0 10px rgba(255,107,0,0); }
+  }
+  .step-info h4 { font-weight: 700; font-size: 15px; }
+  .step-info p { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+  .delivery-boy-card {
+    margin: 16px;
+    background: white;
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .db-avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--saffron), #E05000);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .db-info h4 { font-weight: 700; font-size: 16px; }
+  .db-info p { font-size: 13px; color: var(--gray); margin-top: 2px; }
+  .call-btn {
+    margin-left: auto;
+    background: var(--green);
+    color: white;
+    border: none;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ===== PROFILE SCREEN ===== */
+  #profile-screen { background: var(--cream); }
+  .profile-header {
+    background: linear-gradient(135deg, var(--saffron), #E05000);
+    padding: 30px 20px;
+    text-align: center;
+    color: white;
+  }
+  .profile-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: 3px solid rgba(255,255,255,0.5);
+    margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px;
+  }
+  .profile-name {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .profile-phone { font-size: 14px; opacity: 0.85; margin-top: 4px; }
+
+  .menu-list { padding: 16px; }
+  .menu-item {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    box-shadow: var(--shadow-card);
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    transition: transform 0.2s;
+  }
+  .menu-item:hover { transform: translateX(4px); }
+  .menu-icon { font-size: 24px; width: 44px; height: 44px; background: var(--saffron-pale); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .menu-text h4 { font-weight: 700; font-size: 15px; }
+  .menu-text p { font-size: 12px; color: var(--gray); margin-top: 2px; }
+  .menu-arrow { margin-left: auto; color: var(--gray); font-size: 18px; }
+
+  .logout-btn {
+    margin: 0 16px 30px;
+    width: calc(100% - 32px);
+    padding: 16px;
+    background: #FFE8E8;
+    color: #CC0000;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Baloo 2', sans-serif;
+    cursor: pointer;
+  }
+
+  /* ===== SUCCESS MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-box {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 32px;
+    text-align: center;
+    max-width: 340px;
+    width: 100%;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal-icon { font-size: 70px; margin-bottom: 16px; }
+  .modal-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+  .modal-text { color: var(--gray); font-size: 15px; line-height: 1.5; }
+  .modal-btn {
+    margin-top: 24px;
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--saffron), #E05000);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Baloo 2', sans-serif;
+    cursor: pointer;
+  }
+
+  .empty-cart {
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .empty-cart .icon { font-size: 80px; margin-bottom: 16px; display: block; }
+  .empty-cart h3 { font-family: 'Baloo 2', sans-serif; font-size: 22px; color: var(--gray); }
+  .empty-cart p { color: var(--gray); font-size: 14px; margin-top: 8px; }
+
+  .role-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  .role-customer { background: rgba(255,255,255,0.2); color: white; }
+  .role-delivery { background: #FFF3E8; color: var(--saffron); }
+  .role-admin { background: #E8F5E9; color: var(--green); }
+
+  /* ===== v2 additions ===== */
+  .bottom-nav { display: none; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body.has-nav .bottom-nav { display: flex; }
+  .content { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  .product-card { cursor: default; }
+  @media (min-width: 700px)  { .products-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 1000px) { .products-grid { grid-template-columns: repeat(6, 1fr); } }
+  .empty-products { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--gray); font-size: 15px; }
+
+  .login-error { color: #C00; font-size: 13px; min-height: 18px; margin-bottom: 6px; font-weight: 600; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--dark); color: white; padding: 12px 20px; border-radius: 30px;
+    font-size: 14px; z-index: 300; opacity: 0; pointer-events: none;
+    transition: opacity .25s, transform .25s; max-width: 90%; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .badge.hide { display: none; }
+
+  .cart-unit { font-weight: 400; font-size: 12px; color: var(--gray); }
+  .cart-qty { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .free-hint {
+    margin: 12px 16px 0; padding: 10px 14px; border-radius: 12px;
+    background: #E8F5E9; color: var(--green); font-size: 13px; font-weight: 600; text-align: center;
+  }
+  .free-hint.warn { background: var(--saffron-pale); color: var(--saffron); }
+
+  .tracking-order {
+    margin: 16px 16px 0; background: white; border-radius: 16px; padding: 14px 16px;
+    box-shadow: var(--shadow-card); display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .tracking-order b { font-family: 'Baloo 2', sans-serif; font-size: 16px; }
+  .tracking-order small { display: block; color: var(--gray); font-size: 12px; margin-top: 2px; }
+  .link-btn { background: none; border: none; color: var(--saffron); font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+
+  .order-card { background: white; margin: 12px 16px; border-radius: 16px; padding: 16px; box-shadow: var(--shadow-card); }
+  .order-card-top { display: flex; justify-content: space-between; align-items: center; }
+  .order-card-top b { font-family: 'Baloo 2', sans-serif; font-size: 16px; }
+  .order-card-date { font-size: 12px; color: var(--gray); margin-top: 2px; }
+  .order-card-items { font-size: 13px; margin: 10px 0; line-height: 1.5; }
+  .order-card-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 2px dashed #E8E4DC; padding-top: 10px; }
+  .order-card-total { font-family: 'Baloo 2', sans-serif; font-weight: 800; color: var(--saffron); font-size: 17px; }
+  .status-pill { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: var(--saffron-pale); color: var(--saffron); }
+  .status-pill.done { background: #E8F5E9; color: var(--green); }
+  .reorder-btn {
+    background: var(--saffron-pale); color: var(--saffron); border: none; padding: 8px 14px;
+    border-radius: 20px; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit;
+  }
+
+  .modal-note { font-size: 12px; color: var(--gray); margin-top: 12px; }
+  .modal-btn.wa { display: block; background: #25D366; text-decoration: none; box-sizing: border-box; }
+  .modal-btn.plain { background: var(--light-gray); color: var(--dark); }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash" class="screen active">
+  <div class="splash-logo">🛵</div>
+  <div class="splash-title">गाँव डिलीवरी</div>
+  <div class="splash-sub">घर बैठे मँगाओ, सब कुछ पाओ</div>
+  <button class="splash-btn" onclick="showLogin()">शुरू करें →</button>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="screen">
+  <div class="login-box">
+    <div class="login-top">
+      <div class="icon">🏪</div>
+      <h2>गाँव डिलीवरी</h2>
+      <p>अपने गाँव की अपनी दुकान</p>
+    </div>
+    <div class="tab-row">
+      <button class="tab-btn active" data-role="customer" onclick="switchLoginTab('customer')">🛒 Customer</button>
+      <button class="tab-btn" data-role="delivery" onclick="switchLoginTab('delivery')">🛵 Delivery Boy</button>
+      <button class="tab-btn" data-role="admin" onclick="switchLoginTab('admin')">👑 Admin</button>
+    </div>
+    <div id="login-form">
+      <div class="input-group">
+        <label for="phone-input">📱 मोबाइल नंबर</label>
+        <input type="tel" id="phone-input" placeholder="9876543210" maxlength="10" inputmode="numeric" autocomplete="tel" oninput="this.value=this.value.replace(/\D/g,'')">
+      </div>
+      <div class="input-group">
+        <label for="pass-input">🔒 पासवर्ड</label>
+        <input type="password" id="pass-input" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <div class="input-group" id="name-group">
+        <label for="name-input">👤 आपका नाम</label>
+        <input type="text" id="name-input" placeholder="रामलाल शर्मा" autocomplete="name">
+      </div>
+      <div class="input-group" id="village-group">
+        <label for="village-input">🏡 गाँव का नाम</label>
+        <input type="text" id="village-input" placeholder="केकड़ी, अजमेर">
+      </div>
+    </div>
+    <div class="login-error" id="login-error" role="alert"></div>
+    <button class="login-btn" onclick="doLogin()">✅ लॉगिन / रजिस्टर करें</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="main" class="screen">
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="header-logo">🛵 गाँव डिलीवरी</div>
+        <div style="font-size:12px;opacity:0.85;" id="location-text">📍 केकड़ी, अजमेर</div>
+      </div>
+      <div class="header-icons">
+        <button class="header-icon-btn" onclick="showScreen('cart-screen')" aria-label="कार्ट">
+          🛒
+          <span class="badge" id="cart-badge">0</span>
+        </button>
+        <button class="header-icon-btn" onclick="showScreen('profile-screen')" aria-label="प्रोफाइल">👤</button>
+      </div>
+    </div>
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" placeholder="क्या ढूंढ रहे हैं?" oninput="filterProducts(this.value)" aria-label="सामान खोजें">
+    </div>
+  </div>
+
+  <div class="content" id="main-content">
+    <!-- Banner -->
+    <div class="banner">
+      <div class="banner-text">
+        <h3>🎉 आज 20% छूट!</h3>
+        <p>पहले ऑर्डर पर मुफ्त डिलीवरी</p>
+      </div>
+      <div class="banner-emoji">🚀</div>
+    </div>
+
+    <!-- Categories -->
+    <div class="section-title">📦 श्रेणियाँ</div>
+    <div class="categories">
+      <div class="cat-card active" onclick="filterCat('all', this)">
+        <span class="cat-icon">🏪</span>
+        <span class="cat-name">सभी</span>
+      </div>
+      <div class="cat-card" onclick="filterCat('grocery', this)">
+        <span class="cat-icon">🛒</span>
+        <span class="cat-name">किराना</span>
+      </div>
+      <div class="cat-card" onclick="filterCat('sabzi', this)">
+        <span class="cat-icon">🥦</span>
+        <span class="cat-name">सब्ज़ी</span>
+      </div>
+      <div class="cat-card" onclick="filterCat('dairy', this)">
+        <span class="cat-icon">🥛</span>
+        <span class="cat-name">डेयरी</span>
+      </div>
+      <div class="cat-card" onclick="filterCat('fruits', this)">
+        <span class="cat-icon">🍎</span>
+        <span class="cat-name">फल</span>
+      </div>
+      <div class="cat-card" onclick="filterCat('clothes', this)">
+        <span class="cat-icon">👕</span>
+        <span class="cat-name">कपड़े</span>
+      </div>
+      <div class="cat-card" onclick="filterCat('medicine', this)">
+        <span class="cat-icon">💊</span>
+        <span class="cat-name">दवाई</span>
+      </div>
+      <div class="cat-card" onclick="filterCat('agri', this)">
+        <span class="cat-icon">🌾</span>
+        <span class="cat-name">खेती</span>
+      </div>
+    </div>
+
+    <!-- Products -->
+    <div class="section-title">🔥 लोकप्रिय सामान</div>
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+
+</div>
+
+<!-- CART SCREEN -->
+<div id="cart-screen" class="screen">
+  <div class="page-header">
+    <button class="back-btn" onclick="showScreen('main')">←</button>
+    <div class="page-title">🛒 मेरा कार्ट</div>
+  </div>
+  <div class="content" id="cart-content"></div>
+</div>
+
+<!-- TRACKING SCREEN -->
+<div id="tracking-screen" class="screen">
+  <div class="page-header">
+    <button class="back-btn" onclick="showScreen('main')" aria-label="वापस">←</button>
+    <div class="page-title">📍 डिलीवरी ट्रैकिंग</div>
+  </div>
+  <div class="content" id="tracking-content"></div>
+</div>
+
+<!-- PROFILE SCREEN -->
+<div id="profile-screen" class="screen">
+  <div class="profile-header">
+    <div class="profile-avatar">👤</div>
+    <div class="profile-name" id="profile-name">रामलाल</div>
+    <div class="profile-phone" id="profile-phone">📱 9660607097</div>
+    <div class="role-badge role-customer" id="profile-role">🛒 Customer</div>
+  </div>
+  <div class="content">
+    <div class="menu-list">
+      <button class="menu-item" onclick="showScreen('orders-screen')">
+        <div class="menu-icon">📦</div>
+        <div class="menu-text"><h4>मेरे ऑर्डर</h4><p>पुराने ऑर्डर देखें</p></div>
+        <span class="menu-arrow">›</span>
+      </button>
+      <button class="menu-item" onclick="showScreen('address-screen')">
+        <div class="menu-icon">🏠</div>
+        <div class="menu-text"><h4>पता बदलें</h4><p>डिलीवरी का पता</p></div>
+        <span class="menu-arrow">›</span>
+      </button>
+      <button class="menu-item" onclick="toast('💳 भुगतान डिलीवरी के समय — Cash या UPI से')">
+        <div class="menu-icon">💳</div>
+        <div class="menu-text"><h4>भुगतान</h4><p>UPI, Cash on Delivery</p></div>
+        <span class="menu-arrow">›</span>
+      </button>
+      <button class="menu-item" onclick="toast('⭐ धन्यवाद! रेटिंग की सुविधा जल्द आ रही है')">
+        <div class="menu-icon">⭐</div>
+        <div class="menu-text"><h4>हमें रेटिंग दें</h4><p>आपकी राय हमारे लिए जरूरी है</p></div>
+        <span class="menu-arrow">›</span>
+      </button>
+      <button class="menu-item" onclick="openSupport()">
+        <div class="menu-icon">📞</div>
+        <div class="menu-text"><h4>सहायता</h4><p>WhatsApp पर संपर्क करें</p></div>
+        <span class="menu-arrow">›</span>
+      </button>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">🚪 लॉगआउट</button>
+  </div>
+</div>
+
+<!-- ORDERS SCREEN -->
+<div id="orders-screen" class="screen">
+  <div class="page-header">
+    <button class="back-btn" onclick="showScreen('profile-screen')" aria-label="वापस">←</button>
+    <div class="page-title">📦 मेरे ऑर्डर</div>
+  </div>
+  <div class="content" id="orders-content"></div>
+</div>
+
+<!-- ADDRESS SCREEN -->
+<div id="address-screen" class="screen">
+  <div class="page-header">
+    <button class="back-btn" onclick="showScreen('profile-screen')" aria-label="वापस">←</button>
+    <div class="page-title">🏠 डिलीवरी का पता</div>
+  </div>
+  <div class="content">
+    <div class="address-box" style="margin-top:16px">
+      <h3>🏠 आपका पता</h3>
+      <textarea id="address-input" placeholder="अपना पूरा पता लिखें...&#10;मकान नंबर, गली, गाँव, जिला..."></textarea>
+    </div>
+    <button class="order-btn" onclick="saveAddress()">💾 पता सेव करें</button>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal-box">
+    <div class="modal-icon">🎉</div>
+    <div class="modal-title">ऑर्डर हो गया!</div>
+    <div class="modal-text" id="modal-text">आपका ऑर्डर मिल गया है।<br>15-20 मिनट में डिलीवरी होगी! 🛵</div>
+    <div class="modal-note">ऑर्डर दुकानदार तक पहुँचाने के लिए WhatsApp पर भेजें 👇</div>
+    <a class="modal-btn wa" id="modal-wa" target="_blank" rel="noopener" onclick="closeModal()">💬 दुकानदार को WhatsApp पर भेजें</a>
+    <button class="modal-btn plain" onclick="closeModal()">ट्रैक करें →</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item" data-nav="main" onclick="showScreen('main')">
+    <span class="nav-icon">🏠</span><span class="nav-label">होम</span>
+  </button>
+  <button class="nav-item" data-nav="cart" onclick="showScreen('cart-screen')">
+    <span class="nav-icon">🛒</span><span class="nav-label">कार्ट</span>
+  </button>
+  <button class="nav-item" data-nav="tracking" onclick="showScreen('tracking-screen')">
+    <span class="nav-icon">📍</span><span class="nav-label">ट्रैकिंग</span>
+  </button>
+  <button class="nav-item" data-nav="profile" onclick="showScreen('profile-screen')">
+    <span class="nav-icon">👤</span><span class="nav-label">प्रोफाइल</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ===== CONFIG =====
+const SHOP_WA = '919660607097';        // दुकान का WhatsApp नंबर
+const FREE_DELIVERY_ABOVE = 200;       // ₹200 से ऊपर डिलीवरी मुफ्त
+const DELIVERY_FEE = 20;
+const STORE_KEY = 'gaonDelivery.v2';
+
+// ===== DATA =====
+const allProducts = [
+  { id:1, name:'आटा', unit:'5 किलो', price:220, emoji:'🌾', cat:'grocery' },
+  { id:2, name:'चावल', unit:'1 किलो', price:65, emoji:'🍚', cat:'grocery' },
+  { id:3, name:'दाल', unit:'500 ग्राम', price:80, emoji:'🫘', cat:'grocery' },
+  { id:4, name:'तेल', unit:'1 लीटर', price:140, emoji:'🛢️', cat:'grocery' },
+  { id:5, name:'टमाटर', unit:'1 किलो', price:30, emoji:'🍅', cat:'sabzi' },
+  { id:6, name:'प्याज', unit:'1 किलो', price:25, emoji:'🧅', cat:'sabzi' },
+  { id:7, name:'आलू', unit:'1 किलो', price:20, emoji:'🥔', cat:'sabzi' },
+  { id:8, name:'धनिया', unit:'1 गठ्ठी', price:10, emoji:'🌿', cat:'sabzi' },
+  { id:9, name:'दूध', unit:'1 लीटर', price:55, emoji:'🥛', cat:'dairy' },
+  { id:10, name:'दही', unit:'500 ग्राम', price:40, emoji:'🍶', cat:'dairy' },
+  { id:11, name:'पनीर', unit:'200 ग्राम', price:90, emoji:'🧀', cat:'dairy' },
+  { id:12, name:'सेब', unit:'1 किलो', price:120, emoji:'🍎', cat:'fruits' },
+  { id:13, name:'केला', unit:'1 दर्जन', price:40, emoji:'🍌', cat:'fruits' },
+  { id:14, name:'संतरा', unit:'1 किलो', price:60, emoji:'🍊', cat:'fruits' },
+  { id:15, name:'कुर्ता', unit:'1 पीस', price:350, emoji:'👕', cat:'clothes' },
+  { id:16, name:'साड़ी', unit:'1 पीस', price:499, emoji:'🥻', cat:'clothes' },
+  { id:17, name:'पैरासिटामोल', unit:'10 गोलियाँ', price:15, emoji:'💊', cat:'medicine' },
+  { id:18, name:'खाद', unit:'1 बैग', price:450, emoji:'🌱', cat:'agri' },
+  { id:19, name:'बीज', unit:'500 ग्राम', price:120, emoji:'🌾', cat:'agri' },
+  { id:20, name:'चीनी', unit:'1 किलो', price:42, emoji:'🍬', cat:'grocery' },
+];
+
+const STAGES = [
+  { icon:'✅', t:'ऑर्डर मिला',        d:'दुकानदार ने ऑर्डर स्वीकार किया' },
+  { icon:'📦', t:'पैकिंग हो रही है',   d:'आपका सामान तैयार किया जा रहा है' },
+  { icon:'🛵', t:'रास्ते में है',       d:'डिलीवरी बॉय आपकी ओर आ रहा है' },
+  { icon:'🏠', t:'डिलीवर हो गया',      d:'ऑर्डर आप तक पहुँच गया' },
+];
+
+// ===== STATE (localStorage में सेव) =====
+let state = { user: null, cart: {}, orders: [], address: '' };
+let currentRole = 'customer';
+let currentCat = 'all';
+let searchTerm = '';
+let trackTimer = null;
+let toastTimer = null;
+
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (s && typeof s === 'object') state = Object.assign(state, s);
+  } catch (e) {}
+}
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+// ===== HELPERS =====
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cartCount = () => Object.values(state.cart).reduce((a, b) => a + b, 0);
+const fmtDate = t => new Date(t).toLocaleString('hi-IN', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit' });
+const waLink = text => `https://wa.me/${SHOP_WA}?text=${encodeURIComponent(text)}`;
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function updateBadge() {
+  const b = document.getElementById('cart-badge');
+  const n = cartCount();
+  b.textContent = n;
+  b.classList.toggle('hide', n === 0);
+}
+
+// ===== SCREENS =====
+const NAV_OF = {
+  'main':'main', 'cart-screen':'cart', 'tracking-screen':'tracking',
+  'profile-screen':'profile', 'orders-screen':'profile', 'address-screen':'profile'
+};
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const nav = NAV_OF[id];
+  document.body.classList.toggle('has-nav', !!nav);
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === nav));
+  if (id !== 'tracking-screen') stopTrackTimer();
+  if (id === 'cart-screen') renderCart();
+  if (id === 'tracking-screen') renderTracking();
+  if (id === 'orders-screen') renderOrders();
+  if (id === 'address-screen') document.getElementById('address-input').value = state.address || '';
+  window.scrollTo(0, 0);
+}
+
+function showLogin() { showScreen('login'); }
+
+// ===== LOGIN =====
+function switchLoginTab(role) {
+  currentRole = role;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.role === role));
+  const show = role === 'customer' ? 'block' : 'none';
+  document.getElementById('name-group').style.display = show;
+  document.getElementById('village-group').style.display = show;
+  document.getElementById('login-error').textContent = '';
+}
+
+function doLogin() {
+  const phone = document.getElementById('phone-input').value.trim();
+  const name = document.getElementById('name-input').value.trim();
+  const village = document.getElementById('village-input').value.trim();
+  const err = document.getElementById('login-error');
+
+  if (!/^[6-9]\d{9}$/.test(phone)) { err.textContent = '⚠️ कृपया सही 10 अंकों का मोबाइल नंबर डालें'; return; }
+  if (currentRole === 'customer' && !name) { err.textContent = '⚠️ कृपया अपना नाम लिखें'; return; }
+  err.textContent = '';
+
+  const fallbackName = currentRole === 'delivery' ? 'डिलीवरी बॉय' : 'एडमिन';
+  state.user = { phone, name: name || fallbackName, role: currentRole, village: village || 'केकड़ी, अजमेर' };
+  save();
+  enterApp();
+}
+
+function enterApp() {
+  const u = state.user;
+  const roleMap = { customer:'🛒 Customer', delivery:'🛵 Delivery Boy', admin:'👑 Admin' };
+  document.getElementById('profile-name').textContent = u.name;
+  document.getElementById('profile-phone').textContent = '📱 ' + u.phone;
+  const rb = document.getElementById('profile-role');
+  rb.textContent = roleMap[u.role] || roleMap.customer;
+  rb.className = 'role-badge role-' + (u.role || 'customer');
+  document.getElementById('location-text').textContent = '📍 ' + (u.village || 'केकड़ी, अजमेर');
+  updateBadge();
+  renderProducts();
+  showScreen('main');
+}
+
+function doLogout() {
+  state.user = null;
+  save();
+  ['phone-input', 'pass-input', 'name-input', 'village-input'].forEach(i => document.getElementById(i).value = '');
+  showScreen('splash');
+}
+
+// ===== PRODUCTS =====
+function renderProducts() {
+  const q = searchTerm.trim().toLowerCase();
+  const filtered = allProducts.filter(p =>
+    (currentCat === 'all' || p.cat === currentCat) && (!q || p.name.toLowerCase().includes(q))
+  );
+  const grid = document.getElementById('products-grid');
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty-products"><div style="font-size:48px">🔍</div>कोई सामान नहीं मिला</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <div class="product-img">${p.emoji}</div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-unit">${p.unit}</div>
+        <div class="product-bottom">
+          <div class="product-price">₹${p.price}</div>
+          <div id="ctrl-${p.id}">${renderAddBtn(p.id)}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAddBtn(id) {
+  if (!state.cart[id]) {
+    return `<button class="add-btn" onclick="addToCart(${id})" aria-label="कार्ट में डालें">+</button>`;
+  }
+  return `<div class="qty-control">
+    <button class="qty-btn" onclick="changeQty(${id},-1)" aria-label="कम करें">−</button>
+    <span class="qty-num">${state.cart[id]}</span>
+    <button class="qty-btn" onclick="changeQty(${id},1)" aria-label="बढ़ाएँ">+</button>
+  </div>`;
+}
+
+function filterCat(cat, el) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderProducts();
+}
+
+function filterProducts(val) {
+  searchTerm = val;
+  renderProducts();
+}
+
+// ===== CART =====
+function addToCart(id) {
+  state.cart[id] = 1;
+  save();
+  refreshCartUI(id);
+}
+
+function changeQty(id, delta) {
+  const q = (state.cart[id] || 0) + delta;
+  if (q <= 0) delete state.cart[id]; else state.cart[id] = q;
+  save();
+  refreshCartUI(id);
+}
+
+function removeItem(id) {
+  delete state.cart[id];
+  save();
+  refreshCartUI(id);
+}
+
+function refreshCartUI(id) {
+  const ctrl = document.getElementById('ctrl-' + id);
+  if (ctrl) ctrl.innerHTML = renderAddBtn(id);
+  updateBadge();
+  if (document.getElementById('cart-screen').classList.contains('active')) renderCart();
+}
+
+function calcBill() {
+  let subtotal = 0;
+  const items = Object.keys(state.cart)
+    .map(id => allProducts.find(p => p.id == id))
+    .filter(Boolean)
+    .map(p => { const qty = state.cart[p.id]; subtotal += p.price * qty; return { p, qty }; });
+  const firstOrder = state.orders.length === 0;
+  const free = firstOrder || subtotal > FREE_DELIVERY_ABOVE;
+  const delivery = items.length && !free ? DELIVERY_FEE : 0;
+  return { items, subtotal, delivery, grand: subtotal + delivery, firstOrder };
+}
+
+function setAddress(v) { state.address = v; save(); }
+
+function renderCart() {
+  const content = document.getElementById('cart-content');
+  const bill = calcBill();
+
+  if (!bill.items.length) {
+    content.innerHTML = `<div class="empty-cart">
+      <span class="icon">🛒</span>
+      <h3>कार्ट खाली है</h3>
+      <p>कुछ सामान डालें!</p>
+      <button class="order-btn" style="margin-top:24px" onclick="showScreen('main')">🛍️ खरीदारी शुरू करें</button>
+    </div>`;
+    return;
+  }
+
+  const itemsHTML = bill.items.map(({ p, qty }) => `
+    <div class="cart-item">
+      <div class="cart-item-icon">${p.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.name} <span class="cart-unit">· ${p.unit}</span></div>
+        <div class="cart-item-price">₹${p.price} × ${qty} = ₹${p.price * qty}</div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="changeQty(${p.id},-1)" aria-label="कम करें">−</button>
+          <span class="qty-num">${qty}</span>
+          <button class="qty-btn" onclick="changeQty(${p.id},1)" aria-label="बढ़ाएँ">+</button>
+        </div>
+      </div>
+      <button class="remove-btn" onclick="removeItem(${p.id})" aria-label="हटाएँ">✕</button>
+    </div>`).join('');
+
+  let hint = '';
+  if (bill.firstOrder) {
+    hint = '<div class="free-hint">🎉 पहला ऑर्डर — डिलीवरी मुफ्त!</div>';
+  } else if (bill.delivery > 0) {
+    const need = FREE_DELIVERY_ABOVE + 1 - bill.subtotal;
+    hint = `<div class="free-hint warn">🛵 ₹${need} का और सामान जोड़ें — डिलीवरी मुफ्त हो जाएगी</div>`;
+  } else {
+    hint = '<div class="free-hint">🎉 डिलीवरी मुफ्त!</div>';
+  }
+
+  content.innerHTML = itemsHTML + hint + `
+    <div class="order-summary">
+      <h3>💰 बिल विवरण</h3>
+      <div class="summary-row"><span>सामान की कीमत</span><span>₹${bill.subtotal}</span></div>
+      <div class="summary-row"><span>डिलीवरी चार्ज</span><span>${bill.delivery === 0 ? '<span style="color:green">मुफ्त</span>' : '₹' + bill.delivery}</span></div>
+      <div class="summary-row total"><span>कुल देय</span><span>₹${bill.grand}</span></div>
+    </div>
+    <div class="address-box">
+      <h3>🏠 डिलीवरी का पता</h3>
+      <textarea id="cart-address" oninput="setAddress(this.value)" placeholder="अपना पूरा पता लिखें...&#10;मकान नंबर, गली, गाँव, जिला...">${esc(state.address)}</textarea>
+    </div>
+    <button class="order-btn" onclick="placeOrder()">✅ ऑर्डर दें — ₹${bill.grand}</button>
+    <button class="whatsapp-btn" onclick="orderViaWhatsApp()">
+      <span style="font-size:22px">💬</span> WhatsApp पर ऑर्डर करें
+    </button>
+  `;
+}
+
+// ===== ORDERS =====
+function createOrder() {
+  const bill = calcBill();
+  if (!bill.items.length) return null;
+  const addr = (state.address || '').trim();
+  if (addr.length < 8) {
+    toast('📍 कृपया पूरा डिलीवरी पता लिखें');
+    const ta = document.getElementById('cart-address');
+    if (ta) ta.focus();
+    return null;
+  }
+  const order = {
+    id: 'GD' + Date.now().toString().slice(-6),
+    time: Date.now(),
+    items: bill.items.map(({ p, qty }) => ({ id: p.id, name: p.name, emoji: p.emoji, unit: p.unit, price: p.price, qty })),
+    subtotal: bill.subtotal,
+    delivery: bill.delivery,
+    total: bill.grand,
+    address: addr,
+    name: state.user ? state.user.name : '',
+    phone: state.user ? state.user.phone : ''
+  };
+  state.orders.unshift(order);
+  state.cart = {};
+  save();
+  updateBadge();
+  renderProducts();
+  return order;
+}
+
+function buildWaMsg(o) {
+  const lines = o.items.map(i => `${i.emoji} ${i.name} (${i.unit}) × ${i.qty} = ₹${i.price * i.qty}`).join('\n');
+  return `🛒 नया ऑर्डर #${o.id}\n\n${lines}\n\nसामान: ₹${o.subtotal}\nडिलीवरी: ${o.delivery ? '₹' + o.delivery : 'मुफ्त'}\nकुल: ₹${o.total}\n\nनाम: ${o.name}\nफोन: ${o.phone}\nपता: ${o.address}`;
+}
+
+function placeOrder() {
+  const o = createOrder();
+  if (!o) return;
+  document.getElementById('modal-text').innerHTML = `आपका ऑर्डर #${o.id} दर्ज हो गया है।<br>15-20 मिनट में डिलीवरी होगी! 🛵`;
+  document.getElementById('modal-wa').href = waLink(buildWaMsg(o));
+  document.getElementById('success-modal').classList.add('show');
+}
+
+function orderViaWhatsApp() {
+  const o = createOrder();
+  if (!o) return;
+  window.open(waLink(buildWaMsg(o)), '_blank', 'noopener');
+  showScreen('tracking-screen');
+}
+
+function closeModal() {
+  document.getElementById('success-modal').classList.remove('show');
+  // WhatsApp लिंक अपना काम करे, फिर ट्रैकिंग खुले
+  setTimeout(() => showScreen('tracking-screen'), 50);
+}
+
+function renderOrders() {
+  const c = document.getElementById('orders-content');
+  if (!state.orders.length) {
+    c.innerHTML = `<div class="empty-cart">
+      <span class="icon">📦</span><h3>अभी कोई ऑर्डर नहीं</h3><p>आपके ऑर्डर यहाँ दिखेंगे</p>
+      <button class="order-btn" style="margin-top:24px" onclick="showScreen('main')">🛍️ खरीदारी शुरू करें</button>
+    </div>`;
+    return;
+  }
+  c.innerHTML = state.orders.map(o => {
+    const st = stageFor(o);
+    const items = o.items.map(i => `${esc(i.name)} × ${i.qty}`).join(', ');
+    return `<div class="order-card">
+      <div class="order-card-top"><b>#${esc(o.id)}</b><span class="status-pill ${st === 3 ? 'done' : ''}">${STAGES[st].t}</span></div>
+      <div class="order-card-date">${fmtDate(o.time)}</div>
+      <div class="order-card-items">${items}</div>
+      <div class="order-card-bottom">
+        <span class="order-card-total">₹${o.total}</span>
+        <button class="reorder-btn" onclick="reorder('${esc(o.id)}')">🔁 दोबारा मँगाएँ</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function reorder(id) {
+  const o = state.orders.find(x => x.id === id);
+  if (!o) return;
+  o.items.forEach(i => {
+    if (allProducts.some(p => p.id === i.id)) state.cart[i.id] = (state.cart[i.id] || 0) + i.qty;
+  });
+  save();
+  updateBadge();
+  renderProducts();
+  toast('🛒 सामान कार्ट में डाल दिया');
+  showScreen('cart-screen');
+}
+
+// ===== TRACKING =====
+// नोट: अभी बैकएंड नहीं है, इसलिए स्थिति ऑर्डर के बाद बीते समय से दिखाई जाती है।
+function stageFor(o) {
+  const m = (Date.now() - o.time) / 60000;
+  return m < 1 ? 0 : m < 4 ? 1 : m < 20 ? 2 : 3;
+}
+
+function stopTrackTimer() { clearInterval(trackTimer); trackTimer = null; }
+function startTrackTimer() {
+  if (trackTimer) return;
+  trackTimer = setInterval(() => {
+    if (document.getElementById('tracking-screen').classList.contains('active')) renderTracking();
+  }, 30000);
+}
+
+function renderTracking() {
+  const c = document.getElementById('tracking-content');
+  const o = state.orders[0];
+  if (!o) {
+    stopTrackTimer();
+    c.innerHTML = `<div class="empty-cart">
+      <span class="icon">📍</span><h3>कोई सक्रिय ऑर्डर नहीं</h3><p>ऑर्डर देने के बाद यहाँ ट्रैक करें</p>
+      <button class="order-btn" style="margin-top:24px" onclick="showScreen('main')">🛍️ खरीदारी शुरू करें</button>
+    </div>`;
+    return;
+  }
+
+  const stage = stageFor(o);
+  const eta = Math.max(1, Math.ceil(20 - (Date.now() - o.time) / 60000));
+  if (stage < 3) startTrackTimer(); else stopTrackTimer();
+
+  const mapIcon = ['🏪', '📦', '🛵', '🏠'][stage];
+  const mapText = ['दुकानदार ने ऑर्डर देखा', 'आपका सामान पैक हो रहा है', 'डिलीवरी बॉय आपकी ओर आ रहा है', 'ऑर्डर पहुँच गया! धन्यवाद 🙏'][stage];
+
+  const steps = STAGES.map((s, i) => {
+    let cls = stage === 3 || i < stage ? 'done' : (i === stage ? 'active-step' : '');
+    const title = (i === 3 && stage < 3) ? 'डिलीवरी होगी' : s.t;
+    const desc = i === 3 ? (stage === 3 ? s.d : `अनुमानित समय: करीब ${eta} मिनट`) : s.d;
+    return `<div class="step ${cls}">
+      <div class="step-icon">${s.icon}</div>
+      <div class="step-info"><h4>${title}</h4><p>${desc}</p></div>
+    </div>`;
+  }).join('');
+
+  const rider = stage >= 2 && stage < 3 ? `
+    <div class="delivery-boy-card">
+      <div class="db-avatar">👨</div>
+      <div class="db-info"><h4>राजू डिलीवरी बॉय</h4><p>⭐ 4.8 रेटिंग • 150+ डिलीवरी</p></div>
+      <button class="call-btn" onclick="toast('📞 डिलीवरी बॉय को कॉल कर रहे हैं...')" aria-label="कॉल करें">📞</button>
+    </div>` : '';
+
+  c.innerHTML = `
+    <div class="tracking-order">
+      <div><b>ऑर्डर #${esc(o.id)}</b><small>${fmtDate(o.time)} • ₹${o.total}</small></div>
+      <button class="link-btn" onclick="showScreen('orders-screen')">सभी ऑर्डर →</button>
+    </div>
+    <div class="tracking-map">
+      <div class="map-placeholder">
+        <div class="delivery-dot" ${stage !== 2 ? 'style="animation:none"' : ''}>${mapIcon}</div>
+        <p style="font-size:13px;color:#666;margin-top:8px;">${mapText}</p>
+      </div>
+    </div>
+    ${rider}
+    <div class="tracking-steps">${steps}</div>`;
+}
+
+// ===== PROFILE =====
+function saveAddress() {
+  setAddress(document.getElementById('address-input').value.trim());
+  toast('✅ पता सेव हो गया');
+  showScreen('profile-screen');
+}
+
+function openSupport() {
+  window.open(waLink('नमस्ते, मुझे गाँव डिलीवरी से सहायता चाहिए।'), '_blank', 'noopener');
+}
+
+// ===== INIT =====
+load();
+updateBadge();
+if (state.user) enterApp();
+</script>
+</body>
+</html>
